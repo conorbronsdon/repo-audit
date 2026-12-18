@@ -6,7 +6,7 @@
 
 ```bash
 OWNER=          # the repository owner's GitHub login
-EXTRA=          # org, employer, and client names, joined with |
+EXTRA=''        # org, employer, and client names, joined with |, inside the quotes
 DERIVED=$(gh repo list "${OWNER:?set OWNER}" --visibility private --limit 200 --json name --jq '[.[].name] | join("|")') \
   || echo "gh repo list failed: the private-name half is NOT scanned; record it under Coverage limits" >&2
 PAT="${DERIVED:+$DERIVED|}${EXTRA:?set EXTRA}"
