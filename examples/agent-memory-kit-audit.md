@@ -1,6 +1,8 @@
 # Example: auditing `agent-memory-kit`
 
-A real audit run, kept as the worked example. The repository is public, so every finding below can be checked.
+A real audit run against [`conorbronsdon/agent-memory-kit`](https://github.com/conorbronsdon/agent-memory-kit) at commit `1170492`, kept as the worked example. The repository is public, so every finding below can be checked.
+
+This run predates the `Verified clean` and `Known / in-flight` sections in `SKILL.md` Step 5, so its layout is older than what the skill produces now. The current format is the one shown in `SKILL.md` Step 5.
 
 ---
 

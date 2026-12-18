@@ -18,7 +18,7 @@ Audit a repo against its own code, or get it ready to open-source.
 
 ---
 
-An agent skill with two modes.
+An agent skill ([`SKILL.md`](SKILL.md)) with two modes.
 
 | Mode | Question | What it does |
 |---|---|---|
@@ -94,9 +94,20 @@ They are skeletons, filled from your code. A section that cannot be filled from 
 - `path:line` Finding.
   Why it matters: ...
   Required change: ...
+
+### P2
+### P3
+
+### Known / in-flight
+- Already fixed on open PR #<n>, verified against the diff. Excluded from the counts.
+
+### Required verification
+Commands that would settle each unverified claim.
 ```
 
 **Coverage limits can never be omitted.** An empty section is itself a claim — that everything was checked — so it has to be made deliberately.
+
+One real report is checked in: [`examples/agent-memory-kit-audit.md`](examples/agent-memory-kit-audit.md), the first public repo this skill audited and the source of the demo above.
 
 ## Install
 
@@ -114,9 +125,15 @@ mkdir -p .agents/skills/repo-audit && curl -fsSL \
   | tar -xz --strip-components=1 -C .agents/skills/repo-audit
 ```
 
-Use `~/.claude/skills/` for a global install, or `git clone` if you want history.
+For a global install, replace the directory in both the `mkdir -p` and the `-C` argument with `~/.claude/skills/repo-audit` (Claude Code) or `~/.agents/skills/repo-audit` (Codex). Use `git clone` instead of the tarball if you want history.
 
 If you install `SKILL.md` on its own anyway, the skill fetches each missing checklist and template from `raw.githubusercontent.com` at the moment it needs one, and reports the ones it could not fetch under Coverage limits rather than proceeding as if they said nothing.
+
+### Codex plugin manifest
+
+The repository root also carries a Codex plugin manifest, [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json), and `skills/repo-audit/SKILL.md` is a short adapter that points Codex at the root `SKILL.md` and its `checklists/` and `templates/`. Codex installs plugins from a marketplace, and this repo does not ship a marketplace file, so the skill install above is the supported route. If you list the plugin in your own marketplace, keep the whole repository; the adapter does not work alone.
+
+Run the skill against your target repository, not the plugin installation directory. Installing the plugin does not install external tools or authorize changes to your files.
 
 ## First use
 
@@ -128,7 +145,7 @@ Audit this repo with repo-audit — I'm about to make it public.
 Use repo-audit to prepare this for open source. It's a CLI.
 ```
 
-Audit mode reports and stops. Launch mode shows you a plan and waits. Neither edits, commits, or pushes until you say so, and neither will flip a repository public. That switch stays yours.
+Audit mode reports and stops. Launch mode shows you a plan and waits. Both are instructed not to edit, commit, or push until you say so, and never to flip a repository public. Those are instructions to your agent, not a block: your agent's permission settings are what enforce them (see [`SECURITY.md`](SECURITY.md)).
 
 ## What it does not do
 
@@ -137,7 +154,7 @@ Audit mode reports and stops. Launch mode shows you a plan and waits. Neither ed
 - **Run your tests.** It reads what your gates check; it does not execute them.
 - **Score you out of 100.** A number invites arguing with the number instead of the finding.
 
-The skill's Toolbox section names the tool for each gap it deliberately leaves: demo GIFs, SSOT drift, benchmark credibility, skill authoring.
+The skill's [Toolbox](SKILL.md#toolbox) section names the tool for each gap it deliberately leaves: demo GIFs, SSOT drift, benchmark credibility, skill authoring.
 
 ## Design notes
 
@@ -161,18 +178,6 @@ Built by [Conor Bronsdon](https://conorbronsdon.com/?utm_source=github&utm_mediu
 ## Disclaimer
 
 *This is an independent personal project, not affiliated with, sponsored by, or endorsed by any company. All views expressed are my own.*
-
-## Codex plugin packaging
-
-The repository root is also a Codex plugin: its manifest is
-[`.codex-plugin/plugin.json`](.codex-plugin/plugin.json), and `skills/`
-contains the discovery adapter. Keep the whole repository when installing the
-plugin; the adapter reads the canonical root `SKILL.md` and its bundled
-resources. Existing standalone skill installations still work.
-
-Run the skill against your target repository, not the plugin installation
-directory. Plugin installation does not install external tools or authorize
-changes to your files.
 
 ## License
 

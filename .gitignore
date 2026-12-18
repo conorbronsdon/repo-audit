@@ -1,0 +1,8 @@
+.env
+.env.*
+.claude/settings.local.json
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials.json
