@@ -39,4 +39,4 @@ The launch packs for this repo are Core, Open source, Safety gates, and Distribu
 
 ## Before flipping this repo public
 
-Run the skill against itself, then work `checklists/safety-gates.md`. The last checked-in self-run is [`examples/repo-audit-self-audit.md`](examples/repo-audit-self-audit.md). The social preview upload is manual — GitHub has no API for it.
+Run the skill against itself, then work `checklists/safety-gates.md`. The social preview upload is manual — GitHub has no API for it.

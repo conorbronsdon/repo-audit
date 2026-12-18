@@ -107,10 +107,7 @@ Commands that would settle each unverified claim.
 
 **Coverage limits can never be omitted.** An empty section is itself a claim — that everything was checked — so it has to be made deliberately.
 
-Two real reports are checked in:
-
-- [`examples/repo-audit-self-audit.md`](examples/repo-audit-self-audit.md): this skill run against this repository at commit `38f10d3`, unedited, including the findings against itself. Several of those findings were fixed in the same pull request that added the file; the report is not edited to match, so it describes that commit, not the current tree.
-- [`examples/agent-memory-kit-audit.md`](examples/agent-memory-kit-audit.md): the first public repo it audited, and the source of the demo above.
+A full real report is checked in at [`examples/agent-memory-kit-audit.md`](examples/agent-memory-kit-audit.md): the first public repo this skill audited, and the source of the demo above.
 
 ## Install
 

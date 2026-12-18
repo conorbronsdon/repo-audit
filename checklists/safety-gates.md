@@ -6,18 +6,18 @@
 
 ```bash
 OWNER=          # the repository owner's GitHub login
-EXTRA=          # org, employer, and client names, joined with | (may stay empty)
+EXTRA=          # org, employer, and client names, joined with |
 DERIVED=$(gh repo list "${OWNER:?set OWNER}" --visibility private --limit 200 --json name --jq '[.[].name] | join("|")') \
   || echo "gh repo list failed: the private-name half is NOT scanned; record it under Coverage limits" >&2
-PAT="$DERIVED${DERIVED:+${EXTRA:+|}}$EXTRA"
+PAT="${DERIVED:+$DERIVED|}${EXTRA:?set EXTRA}"
 ```
 
-  The variables start blank on purpose. An unset `OWNER` stops the lookup rather than querying a placeholder; a failed `gh` call drops the derived half and says so, instead of leaving an empty alternative that matches every line; and if both halves are empty, the scans below refuse to run. That alternation is the high-value half of the pattern, derived rather than remembered. Add the org, employer, and client names by hand — those are not in the list — and keep the derived half first, because a private repo name in a doc is the leak nobody guesses at. If `gh` is unavailable, say so under Coverage limits: a hand-written pattern covers what you thought of, which is not the same scan.
+  The variables are left blank on purpose: an unset one stops the command rather than scanning for placeholder text, and a failed `gh` call drops the derived half instead of leaving an empty alternative that matches every line. That alternation is the high-value half of the pattern, derived rather than remembered. Add the org, employer, and client names by hand — those are not in the list — and keep the derived half first, because a private repo name in a doc is the leak nobody guesses at. If `gh` is unavailable, say so under Coverage limits: a hand-written pattern covers what you thought of, which is not the same scan.
 
 - [ ] **Two-pass leak scan**, second pass by different eyes than the first, using the pattern above:
 
 ```bash
-grep -rniE "${PAT:?no pattern, nothing to scan: record under Coverage limits}" .
+grep -rniE "${PAT:?build PAT first}" .
 grep -rniE "(api[_-]?key|secret|token|password)[\"' ]*[:=]" .
 ```
 
@@ -30,7 +30,7 @@ git log -p | grep -niE "(api[_-]?key|secret|token|password)[\"' ]*[:=]" | head
 - [ ] **Scan the metadata, not only the files.** The two-pass scan above reads the tree; commit messages, branch names, tags, and PR and issue text are none of those. This is a real failure mode, not a hypothetical: a commit message named a private repository and summarized a private repo inventory while the tree it described was clean, so every file-level pass came back green.
 
 ```bash
-git log --format='%B' --all | grep -niE "${PAT:?no pattern, nothing to scan: record under Coverage limits}"
+git log --format='%B' --all | grep -niE "${PAT:?build PAT first}"
 git branch -a && git tag -l
 gh pr list --state all --json title,body --limit 200
 gh issue list --state all --json title,body --limit 200
