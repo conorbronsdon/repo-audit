@@ -5,7 +5,8 @@
 - [ ] **Build the pattern, do not brainstorm it.** The names worth grepping for are the ones you would not think to type. Under a known owner they are enumerable, so start there:
 
 ```bash
-gh repo list <owner> --visibility private --limit 200 --json name --jq '[.[].name] | join("|")'
+OWNER=your-github-login
+gh repo list "$OWNER" --visibility private --limit 200 --json name --jq '[.[].name] | join("|")'
 ```
 
   That alternation is the high-value half of the pattern, derived rather than remembered. Add the org, employer, and client names by hand — those are not in the list — and keep the derived half first, because a private repo name in a doc is the leak nobody guesses at. If `gh` is unavailable, say so under Coverage limits: a hand-written pattern covers what you thought of, which is not the same scan.

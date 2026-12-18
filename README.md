@@ -18,7 +18,7 @@ Audit a repo against its own code, or get it ready to open-source.
 
 ---
 
-An agent skill with two modes.
+An agent skill ([`SKILL.md`](SKILL.md)) with two modes.
 
 | Mode | Question | What it does |
 |---|---|---|
@@ -98,6 +98,11 @@ They are skeletons, filled from your code. A section that cannot be filled from 
 
 **Coverage limits can never be omitted.** An empty section is itself a claim — that everything was checked — so it has to be made deliberately.
 
+Two real reports are checked in:
+
+- [`examples/repo-audit-self-audit.md`](examples/repo-audit-self-audit.md): this skill run against this repository, unedited, including the findings against itself.
+- [`examples/agent-memory-kit-audit.md`](examples/agent-memory-kit-audit.md): the first public repo it audited, and the source of the demo above.
+
 ## Install
 
 Install the whole directory. `SKILL.md` alone is not enough — launch mode reads `checklists/` and `templates/` from disk beside it.
@@ -134,7 +139,7 @@ Audit this repo with repo-audit — I'm about to make it public.
 Use repo-audit to prepare this for open source. It's a CLI.
 ```
 
-Audit mode reports and stops. Launch mode shows you a plan and waits. Neither edits, commits, or pushes until you say so, and neither will flip a repository public. That switch stays yours.
+Audit mode reports and stops. Launch mode shows you a plan and waits. Both are instructed not to edit, commit, or push until you say so, and never to flip a repository public. Those are instructions to your agent, not a block: your agent's permission settings are what enforce them (see [`SECURITY.md`](SECURITY.md)).
 
 ## What it does not do
 
@@ -143,7 +148,7 @@ Audit mode reports and stops. Launch mode shows you a plan and waits. Neither ed
 - **Run your tests.** It reads what your gates check; it does not execute them.
 - **Score you out of 100.** A number invites arguing with the number instead of the finding.
 
-The skill's Toolbox section names the tool for each gap it deliberately leaves: demo GIFs, SSOT drift, benchmark credibility, skill authoring.
+The skill's [Toolbox](SKILL.md#toolbox) section names the tool for each gap it deliberately leaves: demo GIFs, SSOT drift, benchmark credibility, skill authoring.
 
 ## Design notes
 

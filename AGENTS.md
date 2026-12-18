@@ -13,9 +13,9 @@ Each rule names the mechanism that checks it, or is marked unenforced. This repo
 | Rule | Enforced by |
 |---|---|
 | `SKILL.md` frontmatter must keep `name`, `description`, `version`, `license`, `compatibility`, and `metadata` | **Unenforced.** No validator here yet — check by hand until one exists. |
-| `version` in `SKILL.md` matches the top heading in `CHANGELOG.md` | **Unenforced.** Bump both in the same commit. |
+| `version` in `SKILL.md`, `.codex-plugin/plugin.json`, the top heading in `CHANGELOG.md`, and the Supported versions table in `SECURITY.md` all match | **Unenforced.** Bump all four in the same commit. |
 | Line endings are LF | `.gitattributes` (`* text=auto eol=lf`), applied by git on commit |
-| No credentials or private-context strings | **Unenforced in CI.** The two-pass scan in `SKILL.md` Step 4 is run by hand before any public flip. |
+| No credentials or private-context strings | **Unenforced in CI.** The leak scans in `checklists/safety-gates.md` (tree, history, and metadata) are run by hand before any public flip. |
 | Funding metadata belongs only on this owned repo, never a fork | **Unenforced.** Convention only. |
 
 If you add a CI gate for any of these, move the row and say what fails closed.
@@ -33,10 +33,10 @@ The launch packs for this repo are Core, Open source, Safety gates, and Distribu
 
 - **No Cursor rule port.** The README used to claim Cursor support the install did not deliver. A `.cursor/rules/*.mdc` port is a second copy of `SKILL.md` to keep in sync, and a single `.mdc` file cannot carry `checklists/` or `templates/`, which launch mode reads by path. The claim was cut instead. If a port lands later, it ships with the sync story, not before.
 - **No `question.yml` issue form.** Discussions is off on this repo, so the template's Question contact link would 404. Blank issues are enabled instead — see `.github/ISSUE_TEMPLATE/config.yml`.
-- **No `good first issue` or `help wanted` labels yet.** There are no issues to apply them to.
+- **No `good first issue` or `help wanted` labels applied yet.** The GitHub default labels exist; the open issues are audit logs, not contributor work.
 - **No release tags, checksums, or artifacts.** The Release pack does not apply: the skill is a file you copy, not a build you publish. `CHANGELOG.md` exists anyway, because behavior changes and readers need the diff.
 - **No CI.** There is nothing to build or test, and the rules table above marks every unenforced rule as unenforced rather than pretending otherwise.
 
 ## Before flipping this repo public
 
-Run the skill against itself, then work `SKILL.md` Step 4. The social preview upload is manual — GitHub has no API for it.
+Run the skill against itself, then work `checklists/safety-gates.md`. The last checked-in self-run is [`examples/repo-audit-self-audit.md`](examples/repo-audit-self-audit.md). The social preview upload is manual — GitHub has no API for it.
