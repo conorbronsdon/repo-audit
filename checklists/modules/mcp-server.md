@@ -7,8 +7,8 @@ An MCP server is installed by pasting a config block into a client and restartin
 - [ ] **The install block in the README resolves.** A config that runs `npx -y <pkg>` against a name that is not on the registry fails for every reader, and it fails after they have already edited their client config. Check it, do not read it:
 
 ```bash
-PKG=your-package-name
-npm view "$PKG" version
+PKG=            # the package name from the README install block
+npm view "${PKG:?set PKG}" version
 ```
 
   A 404 here is `P1`. The same applies to an npm version badge — `img.shields.io/npm/v/<pkg>` renders as a broken "invalid" pill for a package that does not exist, which is the first thing on the page. **A repo not yet published leads with the local path config** — `node /absolute/path/to/dist/index.js`, with a sentence saying `npx` replaces it once the package is on npm — rather than shipping a command that documents a future. `P1`.

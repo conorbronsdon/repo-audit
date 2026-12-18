@@ -1,6 +1,6 @@
 # Changelog
 
-Behavior, not commits. Each entry gets a date when its version is tagged.
+Behavior, not commits. Entries stay undated until their version is tagged; the date is then the tag date. Nothing is tagged yet.
 
 ## 0.1.0 — unreleased
 

@@ -128,7 +128,7 @@ mkdir -p .agents/skills/repo-audit && curl -fsSL \
   | tar -xz --strip-components=1 -C .agents/skills/repo-audit
 ```
 
-For a global install, use `~/.claude/skills/repo-audit` (Claude Code) or `~/.agents/skills/repo-audit` (Codex). Use `git clone` instead of the tarball if you want history.
+For a global install, replace the directory in both the `mkdir -p` and the `-C` argument with `~/.claude/skills/repo-audit` (Claude Code) or `~/.agents/skills/repo-audit` (Codex). Use `git clone` instead of the tarball if you want history.
 
 If you install `SKILL.md` on its own anyway, the skill fetches each missing checklist and template from `raw.githubusercontent.com` at the moment it needs one, and reports the ones it could not fetch under Coverage limits rather than proceeding as if they said nothing.
 

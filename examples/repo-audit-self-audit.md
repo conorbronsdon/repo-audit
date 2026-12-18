@@ -4,7 +4,13 @@ A real run of this skill against this repository, checked in unedited below the 
 
 **How it was produced.** The skill was installed from commit `38f10d3` (the `README.md` tarball layout: `SKILL.md`, `checklists/`, `templates/`). A coding agent in a fresh context, with no other instructions about this repository, was given the prompt from [First use](../README.md#first-use): *"Audit this repo with repo-audit — I'm about to make it public."* It had no interactive caller, so it chose packs and modules by the skill's own no-caller rule. The caller added one constraint because this file is published: no private repository names, email addresses, or credentials in the report. The agent ran read-only against a fresh clone. Its network could reach this repository's GitHub API but not github.com pages or other repositories, so several checks are listed under Coverage limits rather than performed.
 
-**What happened next.** The report is pinned to `38f10d3`, so its `file:line` references point at that commit. The pull request that added this file fixed some findings and left the rest open; that PR lists which. The report is not edited to match, so the few Markdown links inside its suggested replacement text are written relative to the repository root and do not resolve from this folder. Re-run the prompt above to get the current state.
+**What happened next.** The report is pinned to `38f10d3`, so its `file:line` references point at that commit. Status of each finding after the pull request that added this file (#14), in report order:
+
+- **P1:** README never-push guarantee: fixed (reworded as guidance). Self-proof: this file. Pinned-knowledge snapshot dates: open. Pinned-knowledge age gate: open (needs CI). `.gitignore`: fixed. CHANGELOG template count: fixed.
+- **P2:** private vulnerability reporting: open (admin setting). `AGENTS.md:11` claim: fixed (narrowed). Module trigger wording: open. Nested `skills/` SKILL.md (conditional): open, unverified.
+- **P3:** labels note, version locations, leak-scan pointer, CHANGELOG dates line, `demo.tape` paths, shell placeholders, README links to `SKILL.md`, older example's format note: fixed. `code-review` topic and homepage field: open (admin settings).
+
+The report is not edited to match, so the few Markdown links inside its suggested replacement text are written relative to the repository root and do not resolve from this folder. Re-run the prompt above to get the current state.
 
 ---
 
