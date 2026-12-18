@@ -10,7 +10,7 @@ A real run of this skill against this repository, checked in unedited below the 
 - **P2:** private vulnerability reporting: open (admin setting). `AGENTS.md:11` claim: fixed (narrowed). Module trigger wording: open. Nested `skills/` SKILL.md (conditional): open, unverified.
 - **P3:** labels note, version locations, leak-scan pointer, CHANGELOG dates line, `demo.tape` paths, shell placeholders, README links to `SKILL.md`, older example's format note: fixed. `code-review` topic and homepage field: open (admin settings).
 
-The report is not edited to match, so the few Markdown links inside its suggested replacement text are written relative to the repository root and do not resolve from this folder. Re-run the prompt above to get the current state.
+The `Known / in-flight` entry describing PR #14 as a README-only diff was true at `38f10d3`; the same PR then added this file and the fixes above. The report is not edited to match, so the few Markdown links inside its suggested replacement text are written relative to the repository root and do not resolve from this folder. Re-run the prompt above to get the current state.
 
 ---
 
