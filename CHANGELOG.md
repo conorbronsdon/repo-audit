@@ -1,6 +1,6 @@
 # Changelog
 
-Behavior, not commits. Dates are the day the change landed on `main`.
+Behavior, not commits. Each entry gets a date when its version is tagged.
 
 ## 0.1.0 — unreleased
 

@@ -94,13 +94,22 @@ They are skeletons, filled from your code. A section that cannot be filled from 
 - `path:line` Finding.
   Why it matters: ...
   Required change: ...
+
+### P2
+### P3
+
+### Known / in-flight
+- Already fixed on open PR #<n>, verified against the diff. Excluded from the counts.
+
+### Required verification
+Commands that would settle each unverified claim.
 ```
 
 **Coverage limits can never be omitted.** An empty section is itself a claim — that everything was checked — so it has to be made deliberately.
 
 Two real reports are checked in:
 
-- [`examples/repo-audit-self-audit.md`](examples/repo-audit-self-audit.md): this skill run against this repository, unedited, including the findings against itself.
+- [`examples/repo-audit-self-audit.md`](examples/repo-audit-self-audit.md): this skill run against this repository at commit `38f10d3`, unedited, including the findings against itself. Several of those findings were fixed in the same pull request that added the file; the report is not edited to match, so it describes that commit, not the current tree.
 - [`examples/agent-memory-kit-audit.md`](examples/agent-memory-kit-audit.md): the first public repo it audited, and the source of the demo above.
 
 ## Install

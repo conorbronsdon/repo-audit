@@ -8,7 +8,7 @@ One agent skill, `SKILL.md`, that audits a repository before it goes public. The
 
 ## Rules
 
-Each rule names the mechanism that checks it, or is marked unenforced. This repo holds itself to its own Step 3 gate.
+Each rule in the table below names the mechanism that checks it, or is marked unenforced. The bullets under *Changing the skill* are conventions checked in review only. This repo holds itself to its own Step 3 gate.
 
 | Rule | Enforced by |
 |---|---|
