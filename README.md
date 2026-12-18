@@ -107,7 +107,7 @@ Commands that would settle each unverified claim.
 
 **Coverage limits can never be omitted.** An empty section is itself a claim — that everything was checked — so it has to be made deliberately.
 
-A full real report is checked in at [`examples/agent-memory-kit-audit.md`](examples/agent-memory-kit-audit.md): the first public repo this skill audited, and the source of the demo above.
+One real report is checked in: [`examples/agent-memory-kit-audit.md`](examples/agent-memory-kit-audit.md), the first public repo this skill audited and the source of the demo above.
 
 ## Install
 
