@@ -114,9 +114,15 @@ mkdir -p .agents/skills/repo-audit && curl -fsSL \
   | tar -xz --strip-components=1 -C .agents/skills/repo-audit
 ```
 
-Use `~/.claude/skills/` for a global install, or `git clone` if you want history.
+For a global install, use `~/.claude/skills/repo-audit` (Claude Code) or `~/.agents/skills/repo-audit` (Codex). Use `git clone` instead of the tarball if you want history.
 
 If you install `SKILL.md` on its own anyway, the skill fetches each missing checklist and template from `raw.githubusercontent.com` at the moment it needs one, and reports the ones it could not fetch under Coverage limits rather than proceeding as if they said nothing.
+
+### Codex plugin manifest
+
+The repository root also carries a Codex plugin manifest, [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json), and `skills/repo-audit/SKILL.md` is a short adapter that points Codex at the root `SKILL.md` and its `checklists/` and `templates/`. Codex installs plugins from a marketplace, and this repo does not ship a marketplace file, so the skill install above is the supported route. If you list the plugin in your own marketplace, keep the whole repository; the adapter does not work alone.
+
+Run the skill against your target repository, not the plugin installation directory. Installing the plugin does not install external tools or authorize changes to your files.
 
 ## First use
 
@@ -161,18 +167,6 @@ Built by [Conor Bronsdon](https://conorbronsdon.com/?utm_source=github&utm_mediu
 ## Disclaimer
 
 *This is an independent personal project, not affiliated with, sponsored by, or endorsed by any company. All views expressed are my own.*
-
-## Codex plugin packaging
-
-The repository root is also a Codex plugin: its manifest is
-[`.codex-plugin/plugin.json`](.codex-plugin/plugin.json), and `skills/`
-contains the discovery adapter. Keep the whole repository when installing the
-plugin; the adapter reads the canonical root `SKILL.md` and its bundled
-resources. Existing standalone skill installations still work.
-
-Run the skill against your target repository, not the plugin installation
-directory. Plugin installation does not install external tools or authorize
-changes to your files.
 
 ## License
 
