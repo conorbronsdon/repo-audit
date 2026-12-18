@@ -15,7 +15,7 @@ Each rule in the table below names the mechanism that checks it, or is marked un
 | `SKILL.md` frontmatter must keep `name`, `description`, `version`, `license`, `compatibility`, and `metadata` | **Unenforced.** No validator here yet — check by hand until one exists. |
 | `version` in `SKILL.md`, `.codex-plugin/plugin.json`, the top heading in `CHANGELOG.md`, and the Supported versions table in `SECURITY.md` all match | **Unenforced.** Bump all four in the same commit. |
 | Line endings are LF | `.gitattributes` (`* text=auto eol=lf`), applied by git on commit |
-| No credentials or private-context strings | **Unenforced in CI.** The leak scans in `checklists/safety-gates.md` (tree, history, and metadata) are run by hand before any public flip. |
+| No credentials or private-context strings | **Unenforced in CI.** The leak scans in `checklists/safety-gates.md` (tree, history, and metadata) are run by hand before any public flip, with the owner filling in `OWNER` and `EXTRA`. |
 | Funding metadata belongs only on this owned repo, never a fork | **Unenforced.** Convention only. |
 
 If you add a CI gate for any of these, move the row and say what fails closed.
