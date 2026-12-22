@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: The `version` under `metadata:` in the SKILL.md you installed.
+      description: The `version` near the top of the root SKILL.md you installed, or in `.codex-plugin/plugin.json` for a plugin install.
     validations: { required: true }
   - type: input
     id: platform
