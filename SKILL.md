@@ -1,10 +1,10 @@
 ---
 name: repo-audit
 description: Audit a repository or prepare it for an open-source release. Audit mode reports whether the README matches the code and whether stated rules are actually enforced; launch mode walks a repo to release-ready with opt-in checklist packs and README templates. Use when asked to "audit this repo," "is this repo ready to go public," "prepare this repo for release," "open-source this," "get this ready to publish," "check this README," or "what's missing before I launch this." Reports by default; writes only when explicitly asked.
-version: 0.1.0
 license: Apache-2.0
 compatibility: Requires read access to the repository and a shell for git and grep. Uses the GitHub CLI for repository metadata when available; degrades to local-only checks when it is not.
 metadata:
+  version: "0.1.0"
   author: Conor Bronsdon
   tags: audit readme release open-source documentation agent-readiness launch
   agentskills_spec: "1.0"
