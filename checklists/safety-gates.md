@@ -7,10 +7,12 @@
 ```bash
 OWNER=          # the repository owner's GitHub login
 EXTRA=''        # org, employer, and client names, joined with |, inside the quotes
+{   # one group, so a blank variable also stops the rest when this is pasted into a shell
 : "${OWNER:?set OWNER}"   # checked here: a failure inside $(...) only exits the subshell
 DERIVED=$(gh repo list "$OWNER" --visibility private --limit 200 --json name --jq '[.[].name] | join("|")') \
   || echo "gh repo list failed: the private-name half is NOT scanned; record it under Coverage limits" >&2
 PAT="${DERIVED:+$DERIVED|}${EXTRA:?set EXTRA}"
+}
 ```
 
   The variables are left blank on purpose: an unset one stops the command rather than scanning for placeholder text, and a failed `gh` call drops the derived half instead of leaving an empty alternative that matches every line. That alternation is the high-value half of the pattern, derived rather than remembered. Add the org, employer, and client names by hand — those are not in the list — and keep the derived half first, because a private repo name in a doc is the leak nobody guesses at. If `gh` is unavailable, say so under Coverage limits: a hand-written pattern covers what you thought of, which is not the same scan.
