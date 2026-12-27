@@ -11,7 +11,7 @@ PAT=            # cleared first, so a failed run cannot leave an old pattern for
 {   # one group, so a blank variable also stops the rest when this is pasted into a shell
 : "${OWNER:?set OWNER}"   # checked here: a failure inside $(...) only exits the subshell
 DERIVED=$(gh repo list "$OWNER" --visibility private --limit 10000 --json name --jq 'if length < 10000 then [.[].name] | join("|") else error("list cut off at the limit") end') \
-  || echo "gh repo list failed: the private-name half is NOT scanned; record it under Coverage limits" >&2
+  || { DERIVED=; echo "gh repo list failed or was cut off: the private-name half is NOT scanned; record it under Coverage limits" >&2; }
 PAT="${DERIVED:+$DERIVED|}${EXTRA:?set EXTRA}"
 }
 ```
