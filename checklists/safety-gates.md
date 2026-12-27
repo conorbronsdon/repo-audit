@@ -25,10 +25,11 @@ grep -rniE "${PAT:?build PAT first}" .
 grep -rniE "(api[_-]?key|secret|token|password)[\"' ]*[:=]" .
 ```
 
-- [ ] Scan **history**, not just the working tree — a secret removed in a later commit is still published:
+- [ ] Scan **history**, not just the working tree — a secret or a private name removed in a later commit is still published:
 
 ```bash
-git log -p | grep -niE "(api[_-]?key|secret|token|password)[\"' ]*[:=]" | head
+git log -p -m --all | grep -niE "${PAT:?build PAT first}"
+git log -p -m --all | grep -niE "(api[_-]?key|secret|token|password)[\"' ]*[:=]"
 ```
 
 - [ ] **Scan the metadata, not only the files.** The two-pass scan above reads the tree; commit messages, branch names, tags, and PR and issue text are none of those. This is a real failure mode, not a hypothetical: a commit message named a private repository and summarized a private repo inventory while the tree it described was clean, so every file-level pass came back green.
