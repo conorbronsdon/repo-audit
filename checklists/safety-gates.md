@@ -28,9 +28,13 @@ grep -rniE "(api[_-]?key|secret|token|password)[\"' ]*[:=]" .
 - [ ] Scan **history**, not just the working tree — a secret or a private name removed in a later commit is still published:
 
 ```bash
-git log -p -m --all | grep -niE "${PAT:?build PAT first}"
-git log -p -m --all | grep -niE "(api[_-]?key|secret|token|password)[\"' ]*[:=]"
+git fetch --tags origin '+refs/heads/*:refs/remotes/origin/*' '+refs/pull/*/head:refs/remotes/pull/*'
+git rev-parse --is-shallow-repository   # must print false; if not, run git fetch --unshallow
+git log -p -m --text --all | grep -naiE "${PAT:?build PAT first}"
+git log -p -m --text --all | grep -naiE "(api[_-]?key|secret|token|password)[\"' ]*[:=]"
 ```
+
+  Pull request refs are fetched because a commit that was force-pushed away can still be read there. Text inside compressed files (images, PDFs, archives) is not searchable this way. Open those by hand, and record anything you could not fetch or read under Coverage limits.
 
 - [ ] **Scan the metadata, not only the files.** The two-pass scan above reads the tree; commit messages, branch names, tags, and PR and issue text are none of those. This is a real failure mode, not a hypothetical: a commit message named a private repository and summarized a private repo inventory while the tree it described was clean, so every file-level pass came back green.
 
