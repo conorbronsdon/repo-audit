@@ -10,7 +10,7 @@ EXTRA=''        # org, employer, and client names, joined with |, inside the quo
 PAT=            # cleared first, so a failed run cannot leave an old pattern for the scan
 {   # one group, so a blank variable also stops the rest when this is pasted into a shell
 : "${OWNER:?set OWNER}"   # checked here: a failure inside $(...) only exits the subshell
-DERIVED=$(gh repo list "$OWNER" --visibility private --limit 200 --json name --jq '[.[].name] | join("|")') \
+DERIVED=$(gh repo list "$OWNER" --visibility private --limit 10000 --json name --jq '[.[].name] | join("|")') \
   || echo "gh repo list failed: the private-name half is NOT scanned; record it under Coverage limits" >&2
 PAT="${DERIVED:+$DERIVED|}${EXTRA:?set EXTRA}"
 }
