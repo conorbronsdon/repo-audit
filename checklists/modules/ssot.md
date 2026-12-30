@@ -1,6 +1,6 @@
 # Single source of truth
 
-**Trigger:** the README carries two or more numerals that read as counts, prices, versions, or dates — or the same figure appears in a README, a docs page, and a landing page. Any number written by hand in more than one file is already drifting; nobody notices until a reader does.
+**Trigger:** the same count, price, version, or date is written by hand in more than one file — a README and a manifest, a docs page and a landing page. Numbers that appear in only one place do not trigger it, however many the README has. A number written in more than one file is already drifting; nobody notices until a reader does.
 
 Scope is any fact with one true value: a count, a price, a version, a date, an address, a support email. This module checks that the repo has decided where each one lives and put something in the path that verifies the rest.
 

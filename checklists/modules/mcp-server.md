@@ -1,21 +1,33 @@
 # MCP server
 
-**Trigger:** the repo ships a Model Context Protocol server. `server.json` at the root, or `@modelcontextprotocol/sdk` in `dependencies`.
+**Trigger:** the repo ships a Model Context Protocol server. An MCP `server.json`, or source that builds a server on an SDK. The SDK names to look for, checked 2026-12-30:
+
+- **npm:** `@modelcontextprotocol/server` (v2) or `@modelcontextprotocol/sdk` (v1)
+- **PyPI:** `mcp` or `fastmcp`
+- **Other languages:** `server.json`, or the server entry point in source
+
+A dependency alone is not enough. A repo that only *calls* MCP servers uses the same packages and is a client.
 
 An MCP server is installed by pasting a config block into a client and restarting it. The client reports a failure as "server disconnected" and nothing else, so a packaging defect that any other project would surface as a build error surfaces here as a tool that silently is not there. Every item below is about the gap between what the README tells someone to paste and what actually resolves.
 
-- [ ] **The install block in the README resolves.** A config that runs `npx -y <pkg>` against a name that is not on the registry fails for every reader, and it fails after they have already edited their client config. Check it, do not read it:
+- [ ] **The install block in the README resolves.** A config that runs `npx -y <pkg>` or `uvx <pkg>` against a name that is not on the registry fails for every reader, and it fails after they have already edited their client config. Check it, do not read it:
 
 ```bash
 PKG=            # the package name from the README install block
-npm view "${PKG:?set PKG}" version
+npm view "${PKG:?set PKG}" version                                                             # npx
+curl -s -o /dev/null -w '%{http_code}\n' "https://pypi.org/pypi/${PKG:?set PKG}/json"            # uvx, pipx: 200 or 404
 ```
 
-  A 404 here is `P1`. The same applies to an npm version badge — `img.shields.io/npm/v/<pkg>` renders as a broken "invalid" pill for a package that does not exist, which is the first thing on the page. **A repo not yet published leads with the local path config** — `node /absolute/path/to/dist/index.js`, with a sentence saying `npx` replaces it once the package is on npm — rather than shipping a command that documents a future. `P1`.
+  A 404 here is `P1`. The same applies to an npm version badge — `img.shields.io/npm/v/<pkg>` renders as a broken "invalid" pill for a package that does not exist, which is the first thing on the page. **A repo not yet published leads with the local path config** — `node /absolute/path/to/dist/index.js`, with a sentence saying `npx` replaces it once the package is on npm — rather than shipping a command that documents a future. For Python, that is `uv run --directory /absolute/path <script>`. `P1`.
 
-- [ ] **`server.json` `name` matches `mcpName` in `package.json`.** The registry validates ownership by reading `mcpName` off the published npm package and comparing it to the name being claimed; a mismatch or a missing field rejects the publish. It is two strings in two files with nothing comparing them, which is the shape every drift takes. `P1`.
+  Then check the arguments. Every flag in the block has to exist in the server's own argument parser, because an unknown flag exits the process and the client shows the same bare "disconnected." `P1`.
 
-- [ ] **`server.json` `version` and every `packages[].version` match `package.json` `version`.** Three copies of one number. A stale `packages[].version` points the registry entry at a tarball that is not the code in the repo, and the client installs the old one without an error. `P1`.
+- [ ] **The ownership marker matches `server.json` `name`.** The registry reads the marker off the published package and compares it to the name being claimed; a mismatch or a missing marker rejects the publish. It is two strings in two files with nothing comparing them, which is the shape every drift takes. Where it lives depends on the package type ([registry docs](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/package-types.mdx), checked 2026-12-30). `P1`.
+  - **npm:** `mcpName` in `package.json`
+  - **PyPI and NuGet:** the string `mcp-name: <server name>` in the package README; an HTML comment is fine
+  - **Docker/OCI:** the image label `io.modelcontextprotocol.server.name`
+
+- [ ] **`server.json` `version` and every `packages[].version` match the version in the package manifest** (`package.json`, `pyproject.toml`). Three copies of one number. A stale `packages[].version` points the registry entry at a tarball that is not the code in the repo, and the client installs the old one without an error. `P1`.
 
 - [ ] **`server.json` validates against the `$schema` it declares**, not just against a reading of it. Fetch the schema named in the file and run it through a validator rather than eyeballing the shape. Two traps, both of which parse as valid JSON, read as obviously correct, and are rejected on the first publish attempt:
   - **Argument discriminators.** A `packageArguments` entry missing `"type": "named"` fails `NamedArgument`, which requires both `type` and `name`.
