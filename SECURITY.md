@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository ships markdown. There is no binary, no service, and no code that executes. The security surface is what the skill instructs an agent to do in your repository: read files, run `git fetch`, `git status`, `--help`, and grep. It is instructed never to run a destructive or state-changing command, never to push, and never to flip a repository public — instructions, not enforcement, since the agent holds the tools. Your agent's own permission settings are the mechanism.
+This repository ships markdown. There is no binary, no service, and no code that executes. The security surface is what the skill instructs an agent to do in your repository: read files, run read-only `git` and `gh` commands, fast-forward a clean checkout or clone the remote to a temporary directory, look up package names on npm and PyPI, and run `--help` on code you have vouched for. It is instructed never to run a destructive or state-changing command, never to push, and never to flip a repository public — instructions, not enforcement, since the agent holds the tools. Your agent's own permission settings are the mechanism.
 
 The realistic failure worth reporting is an instruction in `SKILL.md` or a checklist that would lead an agent to disclose private context, run something destructive, or publish something.
 
