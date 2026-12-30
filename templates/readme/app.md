@@ -9,7 +9,7 @@
 <Set the scene. This is the one shape where atmosphere earns its place — but the reader
 must still learn what this IS within the first two sentences.>
 
-![<alt text describing what is actually happening in the image>](docs/<screenshot>)
+<img src="docs/<screenshot>" alt="<what is actually happening in the image>" width="800">
 
 ## What you do
 
